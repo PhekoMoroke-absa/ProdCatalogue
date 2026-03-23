@@ -1,0 +1,48 @@
+<section class="form-shell">
+  <h2>{{ isEditMode ? 'Edit Product' : 'Add Product' }}</h2>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <label for="product-name">Name</label>
+    <input id="product-name" type="text" formControlName="name" />
+    <small class="error" *ngIf="form.controls.name.touched && form.controls.name.hasError('required')">
+      Product name is required.
+    </small>
+    <small class="error" *ngIf="form.controls.name.touched && form.controls.name.hasError('minlength')">
+      Name must be at least 2 characters.
+    </small>
+
+    <label for="product-category">Category</label>
+    <select id="product-category" formControlName="categoryId">
+      <option value="">Select a category</option>
+      <option *ngFor="let category of categories" [value]="category.id">
+        {{ category.name }}
+      </option>
+    </select>
+    <small class="error" *ngIf="form.controls.categoryId.touched && form.controls.categoryId.hasError('required')">
+      Category is required.
+    </small>
+
+    <label for="product-sku">SKU</label>
+    <input id="product-sku" type="text" formControlName="sku" placeholder="Optional" />
+
+    <label for="product-price">Price</label>
+    <input id="product-price" type="number" step="0.01" formControlName="price" />
+    <small class="error" *ngIf="form.controls.price.touched && form.controls.price.hasError('min')">
+      Price must be greater than 0.
+    </small>
+
+    <label for="product-quantity">Quantity</label>
+    <input id="product-quantity" type="number" step="1" formControlName="quantity" />
+    <small class="error" *ngIf="form.controls.quantity.touched && form.controls.quantity.hasError('min')">
+      Quantity cannot be negative.
+    </small>
+
+    <label for="product-description">Description</label>
+    <textarea id="product-description" rows="3" formControlName="description"></textarea>
+
+    <div class="actions">
+      <button type="submit">{{ isEditMode ? 'Save Changes' : 'Create Product' }}</button>
+      <button type="button" class="secondary" (click)="cancel.emit()">Cancel</button>
+    </div>
+  </form>
+</section>

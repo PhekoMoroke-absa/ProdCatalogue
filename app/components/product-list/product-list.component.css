@@ -1,0 +1,150 @@
+.list-shell {
+  background: #fff;
+  border-radius: 18px;
+  padding: 1rem;
+  border: 1px solid #dbe9e2;
+  box-shadow: 0 20px 32px rgba(3, 41, 29, 0.08);
+}
+
+.list-header {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.list-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #14332c;
+}
+
+.view-toggle {
+  display: inline-flex;
+  border: 1px solid #afc9be;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.view-toggle button {
+  border: 0;
+  padding: 0.4rem 0.8rem;
+  background: #ecf6f1;
+  color: #20463d;
+  cursor: pointer;
+}
+
+.view-toggle button.active {
+  background: #2d8f73;
+  color: #fff;
+}
+
+.feedback {
+  margin: 0.75rem 0;
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+
+.feedback.loading {
+  background: #ecf7ff;
+  color: #24506a;
+}
+
+.feedback.error {
+  background: #ffe8e5;
+  color: #7a2b1d;
+}
+
+.feedback.empty {
+  background: #f4f7f5;
+  color: #36514a;
+}
+
+.grid {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.card {
+  border: 1px solid #d4e5dd;
+  border-radius: 14px;
+  padding: 0.9rem;
+  background: linear-gradient(160deg, #ffffff 0%, #f7fbf8 100%);
+}
+
+.card h3 {
+  margin: 0.4rem 0;
+  font-size: 1.05rem;
+  color: #173f35;
+}
+
+.card p {
+  margin: 0;
+  color: #3c5a53;
+  min-height: 2.5rem;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.category {
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  background: #edf4f1;
+  color: #2d5c4f;
+}
+
+.actions {
+  display: flex;
+  gap: 0.45rem;
+  justify-content: flex-end;
+  margin-top: 0.75rem;
+}
+
+.actions button {
+  border: 1px solid #99b5a8;
+  background: #fff;
+  color: #27443d;
+  border-radius: 8px;
+  padding: 0.35rem 0.65rem;
+  cursor: pointer;
+}
+
+.actions button.danger {
+  border-color: #d88d7d;
+  color: #8f3a2b;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.6rem;
+  border-bottom: 1px solid #e4efea;
+}
+
+th {
+  color: #34584f;
+}
+
+@media (max-width: 800px) {
+  .list-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

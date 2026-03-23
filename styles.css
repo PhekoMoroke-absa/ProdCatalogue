@@ -1,0 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=Chivo:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+:root {
+	--bg-page: linear-gradient(140deg, #f5fcf8 0%, #e7f2ec 54%, #d7ece3 100%);
+	--text-main: #112d26;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	font-family: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+	color: var(--text-main);
+	background: var(--bg-page);
+}
+
+h1,
+h2,
+h3 {
+	font-family: 'Chivo', 'Segoe UI', sans-serif;
+}

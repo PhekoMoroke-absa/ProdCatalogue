@@ -1,0 +1,12 @@
+<label class="filter-label" for="catalog-category">Category</label>
+<select
+  id="catalog-category"
+  class="filter-select"
+  [value]="selectedCategoryId ?? ''"
+  (change)="onChange($any($event.target).value)"
+>
+  <option value="">All categories</option>
+  <option *ngFor="let category of categories" [value]="category.id">
+    {{ category.name }}
+  </option>
+</select>

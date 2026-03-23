@@ -1,0 +1,9 @@
+<label class="search-label" for="catalog-search">Search products</label>
+<input
+  id="catalog-search"
+  class="search-input"
+  type="search"
+  [value]="value"
+  placeholder="Search by name or description"
+  (input)="onInput($any($event.target).value)"
+/>

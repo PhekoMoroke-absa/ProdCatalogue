@@ -1,0 +1,74 @@
+<main class="catalog-page">
+  <header class="hero">
+    <p class="eyebrow">Angular Product SPA</p>
+    <h1>Product Catalog Manager</h1>
+    <p>
+      Search, filter, add, edit, and delete products while managing categories with reactive forms and RxJS-driven state.
+    </p>
+    <button type="button" (click)="openNewProductForm()">Add Product</button>
+  </header>
+
+  <section class="controls">
+    <app-search-bar [value]="searchTerm" (valueChange)="onSearchChanged($event)"></app-search-bar>
+    <app-category-filter
+      [categories]="(categories$ | async) ?? []"
+      [selectedCategoryId]="selectedCategoryId"
+      (selectedCategoryIdChange)="onCategoryChanged($event)"
+    ></app-category-filter>
+  </section>
+
+  <p class="message" *ngIf="userMessage">{{ userMessage }}</p>
+  <p class="message error" *ngIf="(error$ | async) as error">
+    {{ error }}
+    <button type="button" (click)="clearError()">Dismiss</button>
+  </p>
+
+  <section class="content-grid">
+    <app-product-list
+      [products]="(products$ | async) ?? []"
+      [categories]="(categories$ | async) ?? []"
+      [loading]="(loading$ | async) ?? false"
+      [error]="error$ | async"
+      [viewMode]="viewMode"
+      (viewModeChange)="onViewModeChanged($event)"
+      (editProduct)="editProduct($event)"
+      (deleteProduct)="deleteProduct($event)"
+    ></app-product-list>
+
+    <nav class="pagination" *ngIf="(totalPages$ | async) as totalPages">
+      <button type="button" [disabled]="currentPage <= 1" (click)="onPageChanged(currentPage - 1)">&#8592; Prev</button>
+      <span>Page {{ currentPage }} of {{ totalPages }}</span>
+      <button type="button" [disabled]="currentPage >= totalPages" (click)="onPageChanged(currentPage + 1)">Next &#8594;</button>
+    </nav>
+
+    <aside class="right-column">
+      <app-product-form
+        *ngIf="showProductForm"
+        [categories]="(categories$ | async) ?? []"
+        [product]="selectedProduct"
+        (save)="saveProduct($event)"
+        (cancel)="cancelProductForm()"
+      ></app-product-form>
+
+      <section class="categories">
+        <h2>Category Management</h2>
+        <form [formGroup]="categoryForm" (ngSubmit)="addCategory()">
+          <label for="new-category">New category</label>
+          <div class="add-category-row">
+            <input id="new-category" type="text" formControlName="name" placeholder="Category name" />
+            <button type="submit">Add</button>
+          </div>
+          <small *ngIf="categoryForm.controls.name.touched && categoryForm.controls.name.invalid">
+            Category name must be 2-30 characters.
+          </small>
+        </form>
+
+        <ul>
+          <li *ngFor="let category of (categories$ | async) ?? []; trackBy: trackCategory">
+            <span>{{ category.name }}</span>
+          </li>
+        </ul>
+      </section>
+    </aside>
+  </section>
+</main>

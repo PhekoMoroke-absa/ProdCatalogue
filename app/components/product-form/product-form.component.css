@@ -1,0 +1,70 @@
+.form-shell {
+  background: #fff;
+  border-radius: 18px;
+  border: 1px solid #dbe9e2;
+  box-shadow: 0 16px 30px rgba(4, 49, 35, 0.08);
+  padding: 1rem;
+}
+
+.form-shell h2 {
+  margin-top: 0;
+  margin-bottom: 0.8rem;
+  font-size: 1.2rem;
+  color: #15392f;
+}
+
+form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+label {
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  color: #2c4d45;
+}
+
+input,
+select,
+textarea {
+  border: 1px solid #a8c3b8;
+  border-radius: 10px;
+  padding: 0.6rem 0.7rem;
+  font: inherit;
+  background: #f8fcfa;
+  color: #15342d;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #2d8f73;
+  box-shadow: 0 0 0 3px rgba(45, 143, 115, 0.15);
+}
+
+.error {
+  margin: 0;
+  color: #8f3a2b;
+  font-size: 0.8rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 0.55rem 0.8rem;
+  font: inherit;
+  color: #fff;
+  background: #207f66;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #5f7d73;
+}
